@@ -227,6 +227,12 @@ opens in Downloads); `P` previews figures. **`Space l z`** exports the project
 as `~/Downloads/<name>.zip` without build files, for Overleaf, a journal or a
 colleague.
 
+**Cite from Zotero**: **`Space l C`** (or **`Alt+c`** while typing) lists your
+Zotero library (newest first). Pick a paper: `\cite{key}` goes in at the
+cursor (or the key is added to the `\cite{…}` you are in) and its BibTeX entry
+is added to the project's `.bib` (`references.bib` is made if there is none).
+Zotero can be open or closed.
+
 ### Backups
 
 **`Space l B`** (or the **Backup** button) is the backup menu:

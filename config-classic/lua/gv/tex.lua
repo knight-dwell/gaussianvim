@@ -464,6 +464,8 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.keymap.set("n", "<leader>lQ", M.full_quality, { buffer = ev.buf, desc = "Full-quality PDF (original figures)" })
     vim.keymap.set("n", "<leader>e", M.files, { buffer = ev.buf, desc = "Project files (U uploads)" })
     vim.keymap.set("n", "<leader>lz", function() M.export_zip() end, { buffer = ev.buf, desc = "Export the project as .zip (Downloads)" })
+    vim.keymap.set("n", "<leader>lC", function() require("gv.zotero").cite(false) end, { buffer = ev.buf, desc = "Cite from Zotero" })
+    vim.keymap.set("i", "<M-c>", function() local p = vim.api.nvim_win_get_cursor(0); vim.cmd("stopinsert"); vim.schedule(function() require("gv.zotero").cite(true, p) end) end, { buffer = ev.buf, desc = "Cite from Zotero" })
     vim.keymap.set("n", "<leader>lp", function() require("gv.rephrase").start(false) end, { buffer = ev.buf, desc = "Rephrase this paragraph (local Qwen)" })
     vim.keymap.set("x", "<leader>lp", function()
       vim.cmd("normal! \27")                       -- leave visual mode so '< '> are set

@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""zotero-cite: cite from your Zotero library in GaussianTeX.
+
+  zotero-cite list                  JSON list of items (key, label) for a picker
+  zotero-cite bib KEY [KEY ...]     print BibTeX for those items
+  zotero-cite add BIBFILE KEY ...   append missing entries to BIBFILE
+
+Reads a temporary copy of ~/Zotero/zotero.sqlite (works while Zotero is open or
+closed; never writes to it). Cite keys: the item's own "Citation Key" field if
+set (Better BibTeX / Zotero 7+), else lastnameYEARfirstword, e.g. coleman1984new.
+Set ZOTERO_DIR to use another data folder. Used by GaussianTeX: <leader>lC.
+"""
+import json
+import os
+import re
+import shutil
+import sqlite3
+import sys
+import tempfile
+import unicodedata
+
+ZDIR = os.path.expanduser(os.environ.get("ZOTERO_DIR", "~/Zotero"))
+SKIP_TYPES = ("attachment", "note", "annotation")
+BIBTYPE = {"journalArticle": "article", "book": "book", "bookSection": "incollection",
+           "conferencePaper": "inproceedings", "thesis": "phdthesis", "report": "techreport",
+           "preprint": "article", "manuscript": "unpublished"}
+STOP = {"a", "an", "the", "on", "of", "in", "for", "and", "to", "with", "at", "by", "from"}
+
+
+def db():
+    src = os.path.join(ZDIR, "zotero.sqlite")
+    if not os.path.exists(src):
+        sys.exit(f"zotero-cite: no Zotero library at {src}")
+    tmp = os.path.join(tempfile.gettempdir(), f"zotero-cite-{os.getuid()}.sqlite")
+    if not os.path.exists(tmp) or os.path.getmtime(tmp) < os.path.getmtime(src):
+        shutil.copy2(src, tmp)
+        os.chmod(tmp, 0o600)
+    return sqlite3.connect(tmp)
+
+
+def ascii_word(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def items():
+    c = db()
+    rows = c.execute(f"""
+        select i.itemID, t.typeName from items i join itemTypes t using(itemTypeID)
+        where t.typeName not in {SKIP_TYPES} and i.itemID not in (select itemID from deletedItems)""").fetchall()
+    fields = {}
+    for iid, name, val in c.execute("""
+            select d.itemID, f.fieldName, v.value from itemData d
+            join itemDataValues v using(valueID) join fields f using(fieldID)"""):
+        fields.setdefault(iid, {})[name] = val
+    creators = {}
+    for iid, first, last in c.execute("""
+            select ic.itemID, cr.firstName, cr.lastName from itemCreators ic
+            join creators cr using(creatorID) order by ic.itemID, ic.orderIndex"""):
+        creators.setdefault(iid, []).append((first or "", last or ""))
+    out, used = [], set()
+    for iid, typ in rows:
+        f = fields.get(iid, {})
+        title = f.get("title", "")
+        if not title:
+            continue
+        year = (re.search(r"\d{4}", f.get("date", "")) or [""])[0]
+        authors = creators.get(iid, [])
+        key = f.get("citationKey") or (re.search(r"Citation Key:\s*(\S+)", f.get("extra", "")) or [None, None])[1]
+        if not key:
+            word = next((ascii_word(w) for w in title.split() if ascii_word(w) and ascii_word(w) not in STOP), "x")
+            key = (ascii_word(authors[0][1]) if authors else "anon") + year + word
+        base, n = key, 0
+        while key in used:
+            n += 1
+            key = base + "abcdefghijklmnopqrstuvwxyz"[n - 1]
+        used.add(key)
+        out.append({"key": key, "type": typ, "title": title, "year": year, "authors": authors, "fields": f})
+    return out
+
+
+def label(it):
+    a = it["authors"]
+    who = a[0][1] + (" et al." if len(a) > 2 else (" & " + a[1][1] if len(a) == 2 else "")) if a else "?"
+    return f"{who} ({it['year'] or 'n.d.'})  {it['title']}"
+
+
+def bibtex(it):
+    f = it["fields"]
+    def esc(s):
+        return s.replace("&", r"\&").replace("%", r"\%")
+    lines = [f"@{BIBTYPE.get(it['type'], 'misc')}{{{it['key']},"]
+    if it["authors"]:
+        lines.append("  author    = {" + " and ".join(f"{l}, {fi}".strip(", ") for fi, l in it["authors"]) + "},")
+    lines.append("  title     = {{" + esc(it["title"]) + "}},")
+    for bib, zf in (("journal", "publicationTitle"), ("volume", "volume"), ("number", "issue"),
+                    ("pages", "pages"), ("publisher", "publisher"), ("doi", "DOI"), ("url", "url")):
+        if f.get(zf):
+            lines.append(f"  {bib:<9} = {{{esc(f[zf]) if bib not in ('url', 'doi') else f[zf]}}},")
+    if it["year"]:
+        lines.append(f"  year      = {{{it['year']}}},")
+    if f.get("archiveID", "").lower().startswith("arxiv:"):
+        lines.append(f"  eprint    = {{{f['archiveID'][6:]}}},\n  archivePrefix = {{arXiv}},")
+    lines.append("}")
+    return "\n".join(lines)
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    cmd, rest = argv[0], argv[1:]
+    all_items = items()
+    by_key = {i["key"]: i for i in all_items}
+    if cmd == "list":
+        print(json.dumps([{"key": i["key"], "label": label(i)} for i in
+                          sorted(all_items, key=lambda i: i["year"], reverse=True)]))
+    elif cmd == "bib":
+        print("\n\n".join(bibtex(by_key[k]) for k in rest if k in by_key))
+    elif cmd == "add":
+        bibfile, keys = rest[0], rest[1:]
+        have = open(bibfile, errors="ignore").read() if os.path.exists(bibfile) else ""
+        new = [k for k in keys if k in by_key and not re.search(r"@\w+\{\s*" + re.escape(k) + r"\s*,", have)]
+        if new:
+            with open(bibfile, "a") as fh:
+                fh.write(("\n" if have and not have.endswith("\n") else "") +
+                         "\n" + "\n\n".join(bibtex(by_key[k]) for k in new) + "\n")
+        print(f"added {len(new)} entr{'y' if len(new) == 1 else 'ies'} to {os.path.basename(bibfile)}")
+    else:
+        print(__doc__); return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
