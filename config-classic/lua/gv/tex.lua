@@ -9,7 +9,7 @@
 --              what's wrong; the correction shows under the mark, z= picks
 --              it (Space l a too). Space u g on / off
 --              (it is Java and takes a few hundred MB while on).
---   compile    F5 or the ▶ Compile button at the top right; PDF button = zathura
+--   compile    F5 / Ctrl+Enter or the ▶ Compile button at the top right; PDF button = zathura
 --   rephrase   Space l p: the paragraph (or selection) rewritten by the local Qwen
 --   files      Space e or the Files button: the project as a tree, U uploads
 --   figures    cursor on \includegraphics{...}: the figure pops up under it
@@ -215,7 +215,7 @@ M.grammar = true
 vim.lsp.enable("ltex_plus")
 
 -- Compile and PDF (Overleaf's Recompile button and PDF pane) -----------------
--- F5, or the ▶ Compile button at the top right of a .tex window: latexmk
+-- F5 / Ctrl+Enter, or the ▶ Compile button at the top right of a .tex window: latexmk
 -- (through vimtex) compiles, and from then on compiles again every time you
 -- save. The PDF opens in zathura beside gv and refreshes itself; the PDF
 -- button (Space l v) shows the spot under the cursor, Ctrl+click in the PDF

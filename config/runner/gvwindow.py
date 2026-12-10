@@ -289,7 +289,7 @@ class Window(Gtk.Window):
         brand = Gtk.Label(label="\u223f")            # ∿ a Gaussian-ish wave
         brand.get_style_context().add_class("gvbrand")
         bar.pack_start(brand)
-        self.compile_btn = pill("\u25b6  Compile", "Compile the .tex (F5)",
+        self.compile_btn = pill("\u25b6  Compile", "Compile the .tex (F5 or Ctrl+Enter)",
                                 lambda *_: self.gv_call("v:lua.GvWinAction('compile')"), "gvprimary")
         bar.pack_start(self.compile_btn)
         bar.pack_start(seg(pill("\U000f024b  Files", "The file tree (Space e)",
@@ -571,6 +571,11 @@ class Window(Gtk.Window):
 
     def on_key(self, _w, ev):
         mods = ev.state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)
+        # Ctrl+Enter = F5 (compile / run): the terminal sends plain Enter for it,
+        # so hand gv the F5 key instead
+        if mods == Gdk.ModifierType.CONTROL_MASK and ev.keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+            self.term.feed_child(b"\x1b[15~")
+            return True
         if mods == (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK):
             k = Gdk.keyval_to_lower(ev.keyval)
             if k == Gdk.KEY_p:

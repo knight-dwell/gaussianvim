@@ -221,7 +221,7 @@ class Window(Gtk.Window):
             return lab
 
         left = [
-            ("▶ Compile", "Compile the .tex (F5)", lambda *_: self.gv_call("v:lua.GvWinAction('compile')")),
+            ("▶ Compile", "Compile the .tex (F5 or Ctrl+Enter)", lambda *_: self.gv_call("v:lua.GvWinAction('compile')")),
             ("⎘ Copy", "Copy the selection (Ctrl+Shift+C)", lambda *_: self.copy()),
             ("📋 Paste", "Paste (Ctrl+Shift+V)", lambda *_: self.paste()),
             ("💾 Backup", "Back up / restore this project (Space l B)", lambda *_: self.gv_call("v:lua.GvBackupMenu()")),
@@ -443,6 +443,11 @@ class Window(Gtk.Window):
 
     def on_key(self, _w, ev):
         mods = ev.state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)
+        # Ctrl+Enter = F5 (compile / run): the terminal sends plain Enter for it,
+        # so hand gv the F5 key instead
+        if mods == Gdk.ModifierType.CONTROL_MASK and ev.keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+            self.term.feed_child(b"\x1b[15~")
+            return True
         if mods == (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK):
             k = Gdk.keyval_to_lower(ev.keyval)
             if k == Gdk.KEY_p:

@@ -221,10 +221,11 @@ vim.api.nvim_create_autocmd("BufEnter", {
   end,
 })
 
--- run card (lua/gv/run.lua): F5 runs the file, Shift+F5 stops
+-- run card (lua/gv/run.lua): F5 or Ctrl+Enter runs the file (.tex: compiles), Shift+F5 stops
 local run = function(fn) return function(...) require("gv.run")[fn](...) end end
 for _, mode in ipairs({ "n", "i" }) do
   map(mode, "<F5>", function() vim.cmd.stopinsert(); require("gv.run").run() end, "Run file")
+  map(mode, "<C-CR>", function() vim.cmd.stopinsert(); require("gv.run").run() end, "Run file / compile (= F5)")
   map(mode, "<S-F5>", run("stop"), "Stop running")
 end
 map("n", "<leader>rr", function() require("gv.run").run() end, "Run file (F5)")
