@@ -1,0 +1,6 @@
+{
+  "name": "Report (modern, navy cover page)",
+  "description": "a report with a full-page dark-navy cover (accent #adc6ff), coloured numbered headings, styled contents, page header, highlight box, abstract, appendix and references; Palatino text, sans-serif headings",
+  "main": "main.tex",
+  "order": 5.4
+}

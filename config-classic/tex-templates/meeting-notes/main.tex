@@ -1,0 +1,88 @@
+% {{TITLE}}: meeting notes. Fill the details table, then the sections.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array,tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,allcolors=accentdark]{hyperref}
+
+\definecolor{navy}{HTML}{1A2B4C}
+\definecolor{accent}{HTML}{ADC6FF}
+\definecolor{accentdark}{HTML}{3B5BA9}
+
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accentdark}}{\thesubsection}{0.6em}{}
+\setlist{nosep,leftmargin=1.4em}
+\setcounter{tocdepth}{1}
+\newcommand{\done}{$\boxtimes$}
+\newcommand{\open}{$\square$}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}{{TITLE}}}
+\fancyhead[R]{\small\color{navy}{{DATE}}}
+\fancyfoot[C]{\small\thepage}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ---- title: left accent bar, details underneath ----------------------------------
+\begin{tcolorbox}[enhanced,colback=accent!15,colframe=accent!15,boxrule=0pt,arc=0pt,
+                  borderline west={5pt}{0pt}{navy},left=12pt,top=8pt,bottom=8pt]
+  {\small\bfseries\color{accentdark}MEETING NOTES}\par\smallskip
+  {\LARGE\bfseries\color{navy}{{TITLE}}\par}
+\end{tcolorbox}
+
+\noindent
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}}l X@{}}
+  Date     & {{DATE}} \\
+  Present  & {{AUTHOR}}, \dots \\
+  Where    & Room / online \\
+  Notes by & {{AUTHOR}} \\
+\end{tabularx}
+
+\tableofcontents
+
+\section{Agenda}
+\begin{enumerate}
+  \item Results since the last meeting
+  \item Problems
+  \item Plan
+\end{enumerate}
+
+\section{Discussion}
+\subsection{Results since the last meeting}
+What was shown and what was said about it.
+\subsection{Problems}
+\dots
+\subsection{Plan}
+\dots
+
+\section{Decisions}
+\begin{itemize}
+  \item Decided to \dots
+\end{itemize}
+
+\section{Action items}
+\noindent
+\begin{tabularx}{\linewidth}{@{}c X l l@{}}
+  \toprule
+   & Task & Who & By \\
+  \midrule
+  \open & Run the ribbon calculation for the wider sample & {{AUTHOR}} & next week \\
+  \done & Send the draft figure                           & {{AUTHOR}} & today \\
+  \bottomrule
+\end{tabularx}
+
+\section{Next meeting}
+Date, and what to bring.
+
+\end{document}

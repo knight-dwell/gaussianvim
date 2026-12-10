@@ -1,0 +1,6 @@
+{
+  "name": "Meeting / discussion notes",
+  "description": "notes from a group meeting or a discussion with your supervisor: title with a left accent bar and a details table (date, who, where), contents, agenda, discussion, decisions and an action-items table with check boxes",
+  "main": "main.tex",
+  "order": 5.5
+}

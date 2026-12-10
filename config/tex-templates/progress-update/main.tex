@@ -1,0 +1,110 @@
+% {{TITLE}}: a progress update. Change \period below, fill the sections, F5.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm,top=2cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,allcolors=navy]{hyperref}
+\usepackage{cleveref}
+
+\definecolor{navy}{HTML}{1A2B4C}
+\definecolor{accent}{HTML}{ADC6FF}
+\definecolor{surface}{HTML}{111318}
+
+\newcommand{\period}{Week of {{DATE}}}   % e.g. "1--7 December 2026" or "November 2026"
+
+\titleformat{\section}{\large\bfseries\color{navy}}
+  {\colorbox{accent}{\makebox[1.4em]{\color{navy}\thesection}}}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.6em}
+\setlist{nosep,leftmargin=1.4em}
+\setcounter{tocdepth}{1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}{{TITLE}}}
+\fancyhead[R]{\small\color{navy}\period}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\begin{document}
+\thispagestyle{first}
+
+% ---- title: a navy banner across the top of the first page ---------------------
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-4.2cm]current page.north east);
+  \fill[accent] ([yshift=-4.2cm]current page.north west) rectangle ([yshift=-4.35cm]current page.north east);
+  \node[anchor=north west,text=white,font=\small\bfseries,inner sep=0pt]
+    at ([xshift=2.2cm,yshift=-1.1cm]current page.north west) {\color{accent}PROGRESS UPDATE};
+  \node[anchor=north west,text=white,font=\huge\bfseries,inner sep=0pt,text width=\textwidth]
+    at ([xshift=2.2cm,yshift=-1.7cm]current page.north west) {{{TITLE}}};
+  \node[anchor=north west,text=white,font=\normalsize,inner sep=0pt]
+    at ([xshift=2.2cm,yshift=-3.1cm]current page.north west) {{{AUTHOR}} \quad$\cdot$\quad \period};
+\end{tikzpicture}
+\vspace*{3.1cm}
+
+\begin{tcolorbox}[colback=accent!25,colframe=navy,boxrule=0.6pt,arc=3pt,
+                  title=In short,fonttitle=\bfseries]
+\begin{itemize}
+  \item Main result of this period, in one line.
+  \item Second thing that moved forward.
+  \item The one thing that is blocking me.
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+\section{Done}
+\begin{itemize}
+  \item Finished \dots
+  \item Wrote \dots
+\end{itemize}
+
+\section{Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.6\linewidth]{example-image}% replace with figures/your-plot.pdf
+  \caption{What the figure shows, and the parameters used.}
+  \label{fig:main}
+\end{figure}
+\Cref{fig:main} shows \dots
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    Quantity & Expected & Obtained \\
+    \midrule
+    Gap $2\lvert\Delta\rvert$ & 0.20 & 0.198 \\
+    Velocity $v_F$ & 1.00 & 0.97 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Checks against known values.}
+\end{table}
+
+\section{Problems}
+\begin{itemize}
+  \item What did not work, and what I think the reason is.
+\end{itemize}
+
+\section{Next steps}
+\begin{enumerate}
+  \item First thing to do next.
+  \item Second.
+\end{enumerate}
+
+\section{Questions for the meeting}
+\begin{enumerate}
+  \item Should I \dots\ or \dots?
+\end{enumerate}
+
+\end{document}

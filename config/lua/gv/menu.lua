@@ -154,6 +154,17 @@ function M.open(opts)
     buffer = buf, once = true,
     callback = function() vim.schedule(function() if cur and cur.win == win then cur.return_win = nil; close() end end) end,
   })
+  -- keep it in place when the window is resized (e.g. i3 tiles a new gtex window right after it opens)
+  if opts.anchor ~= "cursor" then
+    local group = vim.api.nvim_create_augroup("GvMenuResize", { clear = true })
+    vim.api.nvim_create_autocmd("VimResized", {
+      group = group,
+      callback = function()
+        if not vim.api.nvim_win_is_valid(win) then return true end
+        vim.api.nvim_win_set_config(win, position(opts.anchor, width, #lines))
+      end,
+    })
+  end
 end
 
 -- a yes / no question as a menu (centered); on_yes runs on "yes"

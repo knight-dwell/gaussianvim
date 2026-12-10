@@ -214,6 +214,11 @@ other terminals show the LaTeX source), and so are
 | arXiv preprint | one-column article, authors with affiliations, natbib |
 | Nature letter | the nature class: summary paragraph, main text, Methods, addendum |
 | Maths / physics notes | contents, numbered theorem / lemma / definition / example, proofs |
+| Research notebook | dated log entries (each in the contents), Idea / Result / To-do boxes; title between rules |
+| Progress update | weekly / monthly update for your supervisor: navy banner title, key points, Done / Results / Problems / Next steps / Questions |
+| Report (simple) | classic title page (institute, supervisor), abstract, contents, Introduction → Conclusion, references; Times |
+| Report (modern) | full-page navy cover, coloured headings, styled contents, key-point box; Palatino |
+| Meeting notes | left-bar title, details table, agenda, decisions, action items with check boxes |
 | Book | front matter, chapters in their own files, appendix, bibliography |
 | Talk slides | Beamer 16:9 |
 | Blank article | the minimum |

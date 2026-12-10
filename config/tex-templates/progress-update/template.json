@@ -1,0 +1,6 @@
+{
+  "name": "Progress update (weekly / monthly, for your supervisor)",
+  "description": "a short update: navy banner title with name and period, key-points box, contents, then Done / Results / Problems / Next steps / Questions for the meeting",
+  "main": "main.tex",
+  "order": 5.2
+}

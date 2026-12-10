@@ -1,0 +1,6 @@
+{
+  "name": "Report (simple, classic title page)",
+  "description": "a plain report in Times: classic title page with institute and supervisor, abstract, contents, Introduction / Methods / Results / Discussion / Conclusion, appendix and references",
+  "main": "main.tex",
+  "order": 5.3
+}

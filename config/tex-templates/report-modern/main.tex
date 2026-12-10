@@ -1,0 +1,123 @@
+% {{TITLE}}: a report with a navy cover page. Edit \subtitle and \org below.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{tgpagella}
+\usepackage{tgheros}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=navy]{hyperref}
+\usepackage{cleveref}
+
+\definecolor{navy}{HTML}{1A2B4C}
+\definecolor{surface}{HTML}{111318}
+\definecolor{accent}{HTML}{ADC6FF}
+\definecolor{accentdark}{HTML}{3B5BA9}
+
+\newcommand{\subtitle}{A short line on what this report is about}
+\newcommand{\org}{Your group \textperiodcentered\ Your institute}
+
+% headings: sans-serif, navy, the number in the accent colour
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}
+  {\color{accentdark}\thesection}{0.7em}{}[{\color{accent}\titlerule[1pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy}}{\color{accentdark}\thesubsection}{0.7em}{}
+\numberwithin{equation}{section}
+
+% contents: sans-serif sections, navy dots
+\renewcommand{\cfttoctitlefont}{\sffamily\Huge\bfseries\color{navy}}
+\renewcommand{\cftsecfont}{\sffamily\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\sffamily\bfseries\color{navy}}
+\renewcommand{\cftsecleader}{\color{accentdark}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\sffamily}
+\setlength{\cftbeforesecskip}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}{{TITLE}}}
+\fancyhead[R]{\sffamily\small\color{accentdark}\nouppercase{\rightmark}}
+\fancyfoot[C]{\sffamily\small\color{navy}\thepage}
+\renewcommand{\headrule}{{\color{accent}\hrule height 0.6pt}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{\thesection\quad #1}}
+
+\newtcolorbox{keypoint}[1][Key point]{enhanced,breakable,colback=accent!18,colframe=navy,
+  boxrule=0pt,leftrule=3pt,arc=0pt,title={#1},coltitle=navy,colbacktitle=accent!18,
+  fonttitle=\sffamily\bfseries,attach title to upper={\quad}}
+
+\begin{document}
+
+% ---- cover: full page dark navy --------------------------------------------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \fill[surface] (current page.south west) rectangle ([yshift=6cm]current page.south east);
+  \fill[accent] ([yshift=6cm]current page.south west) rectangle ([yshift=6.25cm]current page.south east);
+  \fill[accent] ([xshift=2.5cm,yshift=-5cm]current page.north west) rectangle ++(3cm,0.18cm);
+  % a soft Gaussian, the GaussianTeX mark
+  \draw[accent,line width=1.2pt,opacity=0.5,domain=-4:4,samples=80,shift={([xshift=-5.5cm,yshift=6.25cm]current page.south east)}]
+    plot (\x*0.9,{4.5*exp(-\x*\x/2)});
+  \node[anchor=north west,text width=15cm,align=left,inner sep=0pt]
+    at ([xshift=2.5cm,yshift=-5.6cm]current page.north west)
+    {\sffamily\fontsize{34}{40}\selectfont\bfseries\color{white}{{TITLE}}};
+  \node[anchor=north west,text width=15cm,align=left,inner sep=0pt]
+    at ([xshift=2.5cm,yshift=-9.6cm]current page.north west)
+    {\sffamily\Large\color{accent}\subtitle};
+  \node[anchor=south west,align=left,inner sep=0pt]
+    at ([xshift=2.5cm,yshift=2.6cm]current page.south west)
+    {\sffamily\Large\bfseries\color{white}{{AUTHOR}}};
+  \node[anchor=south west,align=left,inner sep=0pt]
+    at ([xshift=2.5cm,yshift=1.7cm]current page.south west)
+    {\sffamily\color{accent}\org\quad\textperiodcentered\quad {{DATE}}};
+\end{tikzpicture}
+\end{titlepage}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+One paragraph: the question, what you did, the main result and why it matters.
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+Background and the question this report answers~\citep{hubbard1963}.
+
+\begin{keypoint}
+The single sentence a reader should remember.
+\end{keypoint}
+
+\section{Model}
+\subsection{Hamiltonian}
+\begin{equation}\label{eq:model}
+  H = -t\sum_{\langle ij\rangle,\sigma} c^\dagger_{i\sigma} c_{j\sigma} + U\sum_i n_{i\uparrow} n_{i\downarrow}.
+\end{equation}
+\subsection{Method}
+How \cref{eq:model} is solved.
+
+\section{Results}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{example-image}% replace with figures/your-plot.pdf
+  \caption{Caption.}
+  \label{fig:result}
+\end{figure}
+\Cref{fig:result} shows \dots
+
+\section{Conclusion and outlook}
+The main points, and what comes next.
+
+\appendix
+\section{Details}
+Long derivations go here.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,95 @@
+% {{TITLE}}: a research notebook. Add a new entry at the top or bottom with
+%   \logentry{2026-12-10}{What I did today}
+% Every entry shows up in the contents with its date.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,allcolors=MidnightBlue]{hyperref}
+\usepackage{cleveref}
+
+\definecolor{ink}{HTML}{1B2A4A}
+\definecolor{accent}{HTML}{3B5BA9}
+
+% one entry = one numbered section headed by its date
+\newcommand{\logentry}[2]{%
+  \section[#1\texorpdfstring{\quad}{ -- }#2]{#2}%
+  \vspace{-0.6em}{\small\color{accent}\textsc{#1}}\par\medskip}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}[\vspace{-0.3em}\color{accent}\titlerule]
+\numberwithin{equation}{section}
+
+% Idea / Result / To-do boxes
+\newtcolorbox{idea}{enhanced,breakable,colback=yellow!6,colframe=Goldenrod,
+  title={Idea},fonttitle=\bfseries\small,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{result}{enhanced,breakable,colback=green!5,colframe=ForestGreen,
+  title={Result},fonttitle=\bfseries\small,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{todo}{enhanced,breakable,colback=red!4,colframe=BrickRed,
+  title={To do},fonttitle=\bfseries\small,boxrule=0.6pt,arc=2pt}
+\newlist{checklist}{itemize}{1}
+\setlist[checklist]{label=$\square$,nosep}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}{{TITLE}}}
+\fancyhead[R]{\small\color{accent}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\begin{document}
+
+% ---- title page: centred, between two rules ------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{0.25\textheight}
+  {\color{accent}\rule{\textwidth}{1.5pt}}\par\vspace{1.2em}
+  {\Huge\bfseries\color{ink} {{TITLE}}\par}
+  \vspace{0.6em}
+  {\Large\scshape Research notebook\par}
+  \vspace{1em}
+  {\color{accent}\rule{\textwidth}{0.5pt}}\par\vspace{2em}
+  {\large {{AUTHOR}}\par}
+  \vspace{0.4em}
+  {\large Started {{DATE}}\par}
+  \vfill
+  {\small Last compiled \today\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ---- entries ----------------------------------------------------------------
+\logentry{2026-12-10}{Setting up the tight-binding model}
+
+Goal for today: write down the two-site Hamiltonian and check its spectrum.
+\begin{equation}\label{eq:H}
+  H(\mathbf k) = \begin{pmatrix} \Delta & t\, f(\mathbf k) \\ t\, f^*(\mathbf k) & -\Delta \end{pmatrix},
+  \qquad E_\pm(\mathbf k) = \pm\sqrt{\Delta^2 + t^2 \lvert f(\mathbf k)\rvert^2}.
+\end{equation}
+
+\begin{idea}
+A mass term $\Delta$ of opposite sign on the two sides of a wall should give a bound state.
+\end{idea}
+
+\begin{result}
+The gap is $2\lvert\Delta\rvert$ at the $K$ point, as expected from \cref{eq:H}.
+\end{result}
+
+\begin{todo}
+\begin{checklist}
+  \item Compute the ribbon bands.
+  \item Compare with the continuum model.
+\end{checklist}
+\end{todo}
+
+\logentry{2026-12-11}{Ribbon bands}
+
+What was tried, what worked, what did not. Keep the numbers you will need later.
+
+\end{document}

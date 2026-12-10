@@ -1,0 +1,6 @@
+{
+  "name": "Research notebook (dated log entries)",
+  "description": "a running research log: centred title page with rules, contents listing every dated entry, Idea / Result / To-do boxes, equations numbered per entry",
+  "main": "main.tex",
+  "order": 5.1
+}

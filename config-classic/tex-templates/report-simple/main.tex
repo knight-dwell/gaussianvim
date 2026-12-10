@@ -1,0 +1,73 @@
+% {{TITLE}}: a simple report. Fill in the title page fields, then the sections.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}   % Times, text and maths
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!60!black]{hyperref}
+\usepackage{cleveref}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+% ---- title page: classic, centred ----------------------------------------------
+\begin{titlepage}
+  \centering
+  {\large\scshape Your institute\par}
+  {\scshape Your department / group\par}
+  \vspace{0.3\textheight}
+  {\LARGE\bfseries {{TITLE}}\par}
+  \vspace{1.2em}
+  {\large A report\par}
+  \vspace{3em}
+  {\Large {{AUTHOR}}\par}
+  \vfill
+  \begin{tabular}{rl}
+    Supervisor: & Prof.\ Name \\
+    Date:       & {{DATE}}
+  \end{tabular}
+\end{titlepage}
+
+\begin{abstract}
+One paragraph: the question, what you did, the main result and why it matters.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+Background and the question this report answers~\citep{hubbard1963}.
+
+\section{Methods}
+The model or the experiment. For example
+\begin{equation}\label{eq:model}
+  H = -t\sum_{\langle ij\rangle,\sigma} c^\dagger_{i\sigma} c_{j\sigma} + U\sum_i n_{i\uparrow} n_{i\downarrow}.
+\end{equation}
+
+\section{Results}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{example-image}% replace with figures/your-plot.pdf
+  \caption{Caption.}
+  \label{fig:result}
+\end{figure}
+\Cref{fig:result} shows the solution of \cref{eq:model}.
+
+\section{Discussion}
+What the results mean, and their limits.
+
+\section{Conclusion}
+The main points in a few lines, and what comes next.
+
+\appendix
+\section{Details}
+Long derivations go here.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
