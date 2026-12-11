@@ -228,6 +228,11 @@ for _, mode in ipairs({ "n", "i" }) do
   map(mode, "<C-CR>", function() vim.cmd.stopinsert(); require("gv.run").run() end, "Run file / compile (= F5)")
   map(mode, "<S-F5>", run("stop"), "Stop running")
 end
+-- in the GaussianTeX window there is no shell: Ctrl+Z would suspend (freeze) gv. Undo instead
+if vim.env.GV_DOCK then
+  map("n", "<C-z>", "u", "Undo")
+  map("x", "<C-z>", "<Esc>u", "Undo")
+end
 map("n", "<leader>rr", function() require("gv.run").run() end, "Run file (F5)")
 map("n", "<leader>ra", run("run_with_args"), "Run with arguments…")
 map("n", "<leader>rs", run("stop"), "Stop (Shift+F5)")

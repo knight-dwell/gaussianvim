@@ -542,11 +542,33 @@ class Window(Gtk.Window):
             "GV_PDF_XID": str(self.sock.get_id()),
             "WINDOWID": str(self.get_window().get_xid()),
             "COLORTERM": "truecolor",
+            # started from an app menu / rofi, TERM is unset or "dumb": gv would draw garbage
+            "TERM": "xterm-256color",
         })
         envv = [f"{k}={v}" for k, v in env.items()]
         self.term.spawn_async(Vte.PtyFlags.DEFAULT, os.getcwd(), self.argv, envv,
-                              GLib.SpawnFlags.SEARCH_PATH, None, None, -1, None, None)
+                              GLib.SpawnFlags.SEARCH_PATH, None, None, -1, None, self.on_spawned)
         self.term.grab_focus()
+
+    def on_spawned(self, _term, pid, *_):
+        if pid and pid > 0:
+            self.child_pid = pid
+            GLib.timeout_add_seconds(1, self.unstop)
+
+    def unstop(self):
+        """gv suspended (Ctrl+Z, :suspend) has no shell here to wake it: the window
+        would freeze for good. Wake it straight away."""
+        try:
+            with open(f"/proc/{self.child_pid}/stat") as f:
+                stopped = f.read().rsplit(")", 1)[1].split()[0] == "T"
+        except (OSError, IndexError):
+            return False                  # gone
+        if stopped:
+            try:
+                os.kill(self.child_pid, signal.SIGCONT)
+            except OSError:
+                pass
+        return True
 
     def on_child_exited(self, *_):
         self.quit()

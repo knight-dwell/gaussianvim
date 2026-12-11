@@ -220,6 +220,7 @@ docs	:GvWiki install	download the offline physics + maths Wikipedia (~650 MB, Ki
 look	Space u T  or  :GvTheme	switch GaussianVim's look: Material (title bar with buttons, rounded editor and file tree, rendered Wikipedia reader) or Classic (this look); gv restarts on the same file	theme look style material classic switch appearance skin
 look	gv-theme material  /  gv-theme classic	the same switch from a terminal (also sets the app-menu launchers); gv-theme alone says which is active	theme terminal command look switch
 latex	Space l h  or  Ctrl+Shift+P	(GaussianTeX window) fold the PDF pane away / bring it back; also the hide button above the PDF and the PDF tab at the right edge	pdf hide show fold pane panel
+latex	Ctrl+Z	(GaussianTeX window) undo, like other apps (in a plain terminal gv it still suspends)	undo ctrl z suspend freeze
 latex	Ctrl+Shift+Left / Ctrl+Shift+Right	(GaussianTeX window) PDF wider / narrower; or drag the divider, or the 35% / 50% / 70% buttons (the width is remembered)	pdf width resize wider narrower size
 copy	Ctrl+Shift+C / Ctrl+Shift+V	(GaussianTeX / GaussianVim window) copy the selection / paste; Shift+drag selects anything on screen	copy paste clipboard window
 latex	Space l B  or  the Backup button	backups of the LaTeX project: back up now, restore (into a new folder, or over the project), auto backup on save (every 10 min, 30 kept), previous version of this file, gv config snapshots and history	backup restore history snapshot zip save version undo

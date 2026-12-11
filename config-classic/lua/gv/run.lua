@@ -1448,6 +1448,8 @@ end
 for _, lhs in ipairs({ "<C-c>", "<C-z>" }) do
   vim.keymap.set("n", lhs, function()
     if st.job then vim.schedule(M.stop); return "" end
+    -- in the GaussianTeX window there is no shell to suspend to (gv would freeze): undo
+    if lhs == "<C-z>" and vim.env.GV_DOCK then return "u" end
     return lhs
   end, { expr = true, desc = "Stop the run (while one is running)" })
 end
